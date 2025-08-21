@@ -1,0 +1,26 @@
+>> store the relevant information from the JSON into a database
+CREATE TABLE recipes (
+    id SERIAL PRIMARY KEY,
+    cuisine VARCHAR(255),
+    title VARCHAR(255),
+    rating FLOAT,
+    prep_time INT,
+    cook_time INT,
+    total_time INT,
+    description TEXT,
+    nutrients JSONB,
+    serves VARCHAR(50)
+);
+>> And Handling NaN Using SQL
+INSERT INTO recipes (cuisine, title, rating, prep_time, cook_time, total_time, description, nutrients, serves)
+VALUES (
+    'Southern Recipes',
+    'Sweet Potato Pie',
+    NULLIF('NaN','NaN')::FLOAT,
+    NULLIF('15','NaN')::INT,
+    NULLIF('100','NaN')::INT,
+    NULLIF('115','NaN')::INT,
+    'Shared from a Southern recipe...',
+    '{"calories":"389 kcal","carbohydrateContent":"48 g"}',
+    '8 servings'
+);
